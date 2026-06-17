@@ -1,0 +1,15 @@
+┌─────────────────────────────────────────┐
+│              Products                    │
+├─────────────────────────────────────────┤
+│ ⚡ ID (int)                              │ ← ПЕРВИЧНЫЙ КЛЮЧ
+│   Name (string)                         │
+│   Category (string)                     │
+│   Description (string)                  │
+│   Manufacturer (string)                 │
+│   Supplier (string)                     │
+│   Price (decimal)                       │
+│   Unit (string)                         │
+│   QuantityInStock (int)                 │
+│   Discount (decimal)                    │
+│   ImagePath (string)                    │
+└─────────────────────────────────────────┘

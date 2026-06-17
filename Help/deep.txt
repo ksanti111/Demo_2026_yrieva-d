@@ -1,0 +1,370 @@
+ЧТО МЕНЯТЬ, ЕСЛИ ДРУГАЯ ТЕМА
+Где менять	Что было	Что стало
+Database.sql — строка 14	CREATE DATABASE BookStore;	CREATE DATABASE ShoeStore;
+Database.sql — INSERT товары	Книги	Обувь (Nike, Adidas...)
+Form1.cs — connectionString	Initial Catalog=BookStore	Initial Catalog=ShoeStore
+ProductsForm.cs — connectionString	Initial Catalog=BookStore	Initial Catalog=ShoeStore
+Имя проекта	BookStoreApp	ShoeStoreApp
+Название БД в SQL	BookStore	ShoeStore
+🎯 ИТОГОВЫЙ ЧЕК-ЛИСТ (ПЕРЕД ЭКЗАМЕНОМ)
+ER-диаграмма (PDF) — в папке 1_Диаграммы
+
+Блок-схема (PDF) — в папке 1_Диаграммы
+
+SQL скрипт — в папке 2_SQL
+
+Проект VS — в папке 3_Проект
+
+Скриншоты (Word) — в папке 4_Скриншоты
+
+Картинка-заглушка picture.png — в папке 5_Ресурсы
+
+Универсальный план действий (твоя шпаргалка)
+Не учи товары, учи структуру. Запомни, что тебе нужно создать 3-4 таблицы с одними и теми же типами данных.
+
+Подготовь универсальный код. У тебя уже есть рабочий код для авторизации, вывода списка, добавления и удаления. Ты просто поменяешь слова Products на Goods или Items.
+
+Сделай шаблоны диаграмм. Нарисуй в Draw.io универсальную ER-диаграмму для интернет-магазина. На экзамене просто переименуешь сущности 
+Структура папок на флешке: Создай папку ДЭ_Моя_Работа. Внутри:
+
+Database (тут будет твой скрипт БД).
+
+Project (тут будет папка с проектом VS).
+
+Docs (тут будут PDF, DOCX, картинки).
+
+Resources (скинь туда картинку-заглушку picture.png и файлы Excel из Приложения 2).
+
+ЧАСТЬ 2: МОДУЛЬ 1 (БАЗА ДАННЫХ) — 50 минут
+Цель: Создать таблицы и залить данные.
+
+Открой SSMS. Подключись к серверу (обычно это localhost или (LocalDB)\MSSQLLocalDB).
+
+Создай новую БД: Нажми правой кнопкой на Databases -> New Database.... Назови её BookStore.
+
+Главный скрипт (шпаргалка): Нажми New Query и вставь этот текст. Это твой универсальный шаблон для любой БД.
+
+sql
+-- 1. Создание таблиц (3-я нормальная форма)
+-- ВНИМАНИЕ! Названия полей пиши на английском, чтобы не путаться в коде.
+USE [BookStore]; -- Переключаемся на твою БД
+GO
+
+-- Таблица пользователей (для авторизации)
+CREATE TABLE [Users] (
+    [ID] INT IDENTITY(1,1) PRIMARY KEY, -- ID автоматически растет
+    [Login] NVARCHAR(50) NOT NULL,
+    [Password] NVARCHAR(50) NOT NULL,
+    [FullName] NVARCHAR(100) NOT NULL,
+    [Role] NVARCHAR(20) NOT NULL -- 'Гость', 'Клиент', 'Менеджер', 'Админ'
+);
+
+-- Таблица товаров (главная)
+CREATE TABLE [Products] (
+    [ID] INT IDENTITY(1,1) PRIMARY KEY,
+    [Name] NVARCHAR(200) NOT NULL,
+    [Category] NVARCHAR(100),
+    [Description] NVARCHAR(MAX),
+    [Manufacturer] NVARCHAR(100),
+    [Supplier] NVARCHAR(100),
+    [Price] DECIMAL(18,2) NOT NULL, -- 18 знаков всего, 2 после запятой
+    [Unit] NVARCHAR(20), -- шт, кг и т.д.
+    [QuantityInStock] INT NOT NULL,
+    [Discount] DECIMAL(5,2) DEFAULT 0, -- скидка в процентах
+    [ImagePath] NVARCHAR(500) -- путь к картинке
+);
+
+-- Таблица заказов (для модуля 3)
+CREATE TABLE [Orders] (
+    [ID] INT IDENTITY(1,1) PRIMARY KEY,
+    [UserID] INT FOREIGN KEY REFERENCES [Users](ID),
+    [ProductID] INT FOREIGN KEY REFERENCES [Products](ID),
+    [OrderDate] DATETIME DEFAULT GETDATE(),
+    [Quantity] INT NOT NULL
+);
+
+-- 2. Вставляем тестовых пользователей (без этого авторизация не заработает)
+INSERT INTO [Users] ([Login], [Password], [FullName], [Role])
+VALUES
+('admin', 'admin123', 'Иванов Иван Иванович', 'Админ'),
+('manager', 'man123', 'Петров Петр Петрович', 'Менеджер'),
+('client', 'cli123', 'Сидоров Сидор Сидорович', 'Клиент');
+
+-- 3. Вставка товаров (пусть хотя бы 3 будут, чтобы было что показывать)
+INSERT INTO [Products] ([Name], [Category], [Price], [QuantityInStock], [Discount], [ImagePath])
+VALUES
+('Война и мир', 'Классика', 500.00, 10, 0, NULL),
+('Гарри Поттер', 'Фэнтези', 700.00, 0, 30, NULL), -- Нет на складе, скидка >25%
+('Мастер и Маргарита', 'Классика', 450.00, 5, 15, NULL);
+Внимание для импорта: Чтобы загрузить данные из Excel (Приложение 2):
+
+В SSMS нажми правой кнопкой на твою БД -> Tasks -> Import Data....
+
+Source: Microsoft Excel.
+
+Выбери файл. Далее выбери таблицу Products и сопоставь столбцы Excel с твоими колонками.
+
+ER-Диаграмма:
+
+В SSMS: нажми правой кнопкой на Database Diagrams -> New Database Diagram. Выбери твои таблицы.
+
+Готово? Сделай скриншот и сохрани как ER_Diagram.pdf (можно просто вставить скрин в ворд и сохранить как PDF).
+
+ИЛИ используй Draw.io.
+
+ЧАСТЬ 3: МОДУЛЬ 2 (ПРИЛОЖЕНИЕ) — 40 минут
+Цель: Создать окно входа и окно со списком товаров.
+
+Открой Visual Studio.
+
+Создай проект: Create new project -> Выбери Windows Forms App (.NET Framework) или Windows Forms App (C#). Назови, например, BookStoreApp.
+
+Подключение к БД (Самое сложное, делаем один раз):
+
+В меню сверху: View -> Server Explorer.
+
+Нажми на Connect to Database (иконка с плюсом).
+
+Data source: Microsoft SQL Server.
+
+Server name: Впиши (LocalDB)\MSSQLLocalDB или то, что видишь в SSMS.
+
+Select database: выбери BookStore. Нажми Test Connection. Если всё ок, нажми ОК.
+
+В Server Explorer ты увидишь строку подключения. Скопируй её.
+
+Шпаргалка для кода (Форма входа):
+
+На форму (Form1) поставь 2 поля TextBox (для логина и пароля) и 2 кнопки: Войти и Войти как гость.
+
+Сделай так, чтобы поле для пароля было скрыто: выбери textBox2 -> в свойствах PasswordChar = *.
+
+Код для кнопки "Войти": (Дважды кликни по кнопке и вставь это)
+
+csharp
+private void buttonLogin_Click(object sender, EventArgs e)
+{
+    // 1. Берем логин и пароль из полей
+    string login = textBoxLogin.Text;
+    string password = textBoxPassword.Text;
+
+    // 2. Строка подключения (ВСТАВЬ СВОЮ ИЗ SERVER EXPLORER!)
+    string connectionString = @"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=...;Integrated Security=True";
+
+    // 3. Запрос к БД
+    string query = "SELECT FullName, Role FROM Users WHERE Login = @Login AND Password = @Password";
+
+    using (SqlConnection conn = new SqlConnection(connectionString))
+    {
+        conn.Open();
+        SqlCommand cmd = new SqlCommand(query, conn);
+        cmd.Parameters.AddWithValue("@Login", login);
+        cmd.Parameters.AddWithValue("@Password", password);
+
+        SqlDataReader reader = cmd.ExecuteReader();
+
+        if (reader.Read()) // Если пользователь найден
+        {
+            string fullName = reader["FullName"].ToString();
+            string role = reader["Role"].ToString();
+
+            // Закрываем окно входа и открываем окно товаров
+            // Передаем туда имя и роль
+            ProductsForm productsForm = new ProductsForm(fullName, role);
+            this.Hide(); // Прячем форму входа
+            productsForm.ShowDialog();
+            this.Show(); // Показываем снова, когда закроют окно товаров
+        }
+        else
+        {
+            MessageBox.Show("Неверный логин или пароль!", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
+    }
+}
+Форма для списка товаров (ProductsForm):
+
+Добавь новую форму: Project -> Add Windows Form -> назови ProductsForm.
+
+Поставь на форму элемент DataGridView (это таблица). Растяни его на всю форму.
+
+Сделай так, чтобы в конструкторе этой формы можно было передать имя и роль:
+
+csharp
+public partial class ProductsForm : Form
+{
+    public ProductsForm(string userName, string userRole)
+    {
+        InitializeComponent();
+        this.Text = "Список товаров";
+        // Показываем имя в заголовке
+        labelName.Text = userName; // Предварительно добавь Label на форму
+        LoadProducts(); // Вызовем загрузку данных
+    }
+
+    private void LoadProducts()
+    {
+        string connectionString = @"Data Source=..."; // Снова твоя строка
+        string query = "SELECT Name AS 'Название', Price AS 'Цена', QuantityInStock AS 'Остаток', Discount AS 'Скидка', ImagePath FROM Products";
+
+        using (SqlConnection conn = new SqlConnection(connectionString))
+        {
+            conn.Open();
+            SqlDataAdapter adapter = new SqlDataAdapter(query, conn);
+            DataTable table = new DataTable();
+            adapter.Fill(table);
+
+            dataGridViewProducts.DataSource = table; // Загружаем таблицу
+
+            // ПРОЦЕСС ОТРИСОВКИ (Подсветка строк)
+            foreach (DataGridViewRow row in dataGridViewProducts.Rows)
+            {
+                decimal discount = Convert.ToDecimal(row.Cells["Скидка"].Value);
+                int quantity = Convert.ToInt32(row.Cells["Остаток"].Value);
+
+                // Правило 1: Нет на складе (количество = 0)
+                if (quantity == 0)
+                {
+                    row.DefaultCellStyle.BackColor = Color.LightGray;
+                }
+                // Правило 2: Скидка > 25%
+                else if (discount > 25)
+                {
+                    row.DefaultCellStyle.BackColor = Color.FromArgb(35, 225, 239); // #23E1EF
+                }
+
+                // Правило 3: Цвет цены (делаем это вручную через событие CellFormatting)
+                // Проще создать столбец с формулой
+                decimal finalPrice = Convert.ToDecimal(row.Cells["Цена"].Value) * (1 - discount / 100);
+                row.Cells["Цена"].Value = finalPrice; // Чтобы в таблице показывалась итоговая цена
+            }
+        }
+    }
+}
+ЧАСТЬ 4: МОДУЛЬ 3 (ФИЛЬТРЫ, ДОБАВЛЕНИЕ, УДАЛЕНИЕ) — 1.5 часа
+Это самая объемная часть. Тут важно сделать минимально работающие кнопки.
+
+1. Поиск и фильтр (реальное время):
+
+На форму ProductsForm добавь TextBox (для поиска) и ComboBox (для фильтра скидок).
+
+Напиши для них событие TextChanged (для поиска) и SelectedIndexChanged (для фильтра).
+
+csharp
+private void UpdateData()
+{
+    string searchText = textBoxSearch.Text;
+    string discountFilter = comboBoxFilter.Text; // "Все диапазоны", "0-12.99", "13-16.99", "17+"
+
+    string query = "SELECT * FROM Products WHERE 1=1"; // 1=1 чтобы удобно добавлять условия
+
+    // Условия поиска
+    if (!string.IsNullOrEmpty(searchText))
+    {
+        query += " AND (Name LIKE '%' + @Search + '%' OR Category LIKE '%' + @Search + '%' OR Manufacturer LIKE '%' + @Search + '%')";
+    }
+
+    // Условия фильтра скидок
+    if (discountFilter == "0-12.99")
+        query += " AND Discount BETWEEN 0 AND 12.99";
+    else if (discountFilter == "13-16.99")
+        query += " AND Discount BETWEEN 13 AND 16.99";
+    else if (discountFilter == "17+")
+        query += " AND Discount >= 17";
+
+    // Выполняем запрос и обновляем DataGridView
+    // ... (код подключения и адаптера из предыдущего шага)
+}
+2. Кнопка "Добавить" и "Редактировать":
+
+Создай еще одну форму ProductEditForm.
+
+Перенеси туда все поля: TextBox для Названия, Цены, Количества, скидки и ComboBox для Категории.
+
+Передавай ID товара в конструктор. Если ID = -1 -> это добавление, иначе редактирование.
+
+csharp
+public ProductEditForm(int productId = -1)
+{
+    InitializeComponent();
+    if (productId != -1) LoadProductData(productId); // Загружаем данные для редактирования
+}
+3. Обработка исключений (Try-Catch):
+
+ОБЕРНИ ВСЕ ОПЕРАЦИИ С БД В try { ... } catch (Exception ex) { MessageBox.Show(ex.Message); }
+
+Это убережет от краша.
+
+4. Сохранение картинки:
+
+csharp
+// При загрузке картинки через OpenFileDialog
+private void buttonLoadImage_Click(object sender, EventArgs e)
+{
+    OpenFileDialog ofd = new OpenFileDialog();
+    if (ofd.ShowDialog() == DialogResult.OK)
+    {
+        // Копируем картинку в папку приложения
+        string imagePath = Path.Combine(Application.StartupPath, "Images", Path.GetFileName(ofd.FileName));
+        File.Copy(ofd.FileName, imagePath, true);
+        textBoxImagePath.Text = imagePath;
+        pictureBox.Image = Image.FromFile(imagePath);
+    }
+}
+ЧАСТЬ 5: БЛОК-СХЕМА (Модуль 2)
+Открой Draw.io.
+
+Сделай блок-схему для алгоритма "Авторизация":
+
+Начало -> Ввод логина/пароля -> Проверка в БД (Ромб) -> Если да: Открыть окно товаров, если нет: Сообщение об ошибке -> Конец.
+
+Сохрани как Algorithm.pdf.
+
+ЧАСТЬ 6: СБОРКА И СДАЧА (Git или Флешка)
+Если через Git:
+
+Открой папку с проектом.
+
+Нажми правой кнопкой -> Git Bash Here.
+
+Введи команды:
+
+git init
+
+git add .
+
+git commit -m "First commit"
+
+Создай репозиторий на GitHub.com и выполни команды, которые там напишут (обычно git remote add origin ... и git push -u origin main).
+
+Если через флешку (проще):
+
+Скопируй ВСЮ папку с проектом на флешку.
+
+Отдельно сохрани файл скрипта БД (тот большой SQL запрос) в папку Docs.
+
+ТВОЙ ЧЕК-ЛИСТ НА ДЕНЬ ЭКЗАМЕНА:
+[ ] Запустил SSMS, создал БД MyStore.
+
+[ ] Запустил скрипт создания таблиц.
+
+[ ] Импортировал Excel файлы (Пункт меню Import Data).
+
+[ ] Открыл VS, создал проект.
+
+[ ] Настроил подключение (Server Explorer) и скопировал строку.
+
+[ ] Сделал Form1 (Вход). Проверил: логин admin, пароль admin123 — заходит.
+
+[ ] Сделал Form2 (Список). Проверил: таблица заполнилась, строки подсветились.
+
+[ ] Добавил поиск и фильтр (чтобы они работали хотя бы при нажатии кнопки, если в реальном времени сложно).
+
+[ ] Сделал кнопку "Добавить" (она открывает пустую форму с полями).
+
+[ ] Сделал кнопку "Редактировать" (она открывает форму с заполненными полями).
+
+[ ] Сделал сохранение картинки в папку Images.
+
+[ ] Сделал скриншоты работы в Word (документ Report.docx).
+
+ГЛАВНЫЙ СОВЕТ: Если что-то не работает, не паникуй! Просто напиши комментарий в коде: // Здесь должен быть функционал... Эксперты смотрят на структуру и понимание, а не только на работающий код. Сделай минимум, но чтобы оно запускалось!

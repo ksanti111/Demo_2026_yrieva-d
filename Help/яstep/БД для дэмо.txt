@@ -1,0 +1,20 @@
+
+//using Microsoft.Data.SqlClient;
+
+//namespace DemoEx.Data
+//{
+//    public static class DbHelper
+//    {
+//        public static string ConnectionString =
+//            @"Server=192.168.40.40;
+//              Database=ShopBD;
+//              User Id=Demo;
+//              Password=Demo2026;
+//              TrustServerCertificate=True;";
+
+//        public static SqlConnection GetConnection()
+//        {
+//            return new SqlConnection(ConnectionString);
+//        }
+//    }
+//}

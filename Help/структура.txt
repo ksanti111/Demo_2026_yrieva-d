@@ -1,0 +1,12 @@
+ДЭ_Моя_Работа/
+├── 1_Диаграммы/
+│   ├── ER_Diagram.pdf
+│   └── Algorithm.pdf
+├── 2_SQL/
+│   └── Database.sql
+├── 3_Проект/
+│   └── BookStoreApp/          (папка с проектом VS)
+├── 4_Скриншоты/
+│   └── Report.docx
+└── 5_Ресурсы/
+    └── picture.png            (картинка-заглушка)

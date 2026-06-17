@@ -1,0 +1,55 @@
+команды для git bash
+
+git init
+git add *
+git commit -m "Text message"
+git config --global user.name "Ваш логин который на дэм экзамене" прям в кавычках
+git config --global user.email johndoe@example.com ваша почта на дэм экзамене
+git push origin main
+
+cd ~/путь_к_проекту
+git init
+
+git remote add origin http://IP_сервера/путь_к_проекту.git
+
+git add .
+git commit -m "Первый коммит"
+
+git push -u origin master
+
+
+Никита https://github.com/bruhnikita/kod090207-v1-bookstore
+https://github.com/herrfau/moon
+здесь выложен вариань который будет сегодня утром у второй группы
+чтобы клонировать к себе на комп делаем следующeе:
+на правый клик мыши в той директории куда хотите загрузить 
+Открыть git bash here
+ потом пишем git init .
+git clone https://github.com/herrfau/moon.git && rm -rf
+&& rm -rf это строка чтобы убрать .git у проекта, чтобы в визуал студио не было замочков
+либо просто удалите папки .git везде ручками
+
+
+Включаешь скрытые файлы
+Будет папка .git
+Удалить
+Замки пропадут
+Тока название бд меняйте на свое
+
+https://github.com/herrfau/sun
+здесь фул скрипт бд с данными и поправленный код под нее с варианта степы
+
+https://github.com/herrfau/KVS
+СОДЕРЖИТ КОД, СКРИПТ БД, КАРТИНКУ ДИАГРАММЫ С SMSS, И ПАРА ГАЙДОВ ЕЩЕ ЕСТЬ ТЕПЕРЬ БЛОК СХЕМА
+вариант от степы залит на гит, чтобы клонировать к себе на комп делаем следующeе:
+на правый клик мыши в той директории куда хотите загрузить Открыть git bash here
+потом пишем git init .
+git clone https://github.com/herrfau/KVS.git && rm -rf
+&& rm -rf это строка чтобы убрать .git у проекта, чтобы в визуал студио не было замочков
+либо просто удалите папки .git везде ручками
+GitHub - herrfau/KVS: variant_ot_s
+github.com
+
+Не забудьте таблицы импортировать в бд, потом в коде удалить старую и добавить новую, созданную вами
+
+СКРИПТ db_full КОТОРЫЙ ПОЛНВЙ ХУЙНЯ ЕБАНАЯ НЕ ТРОГАЙТЕ

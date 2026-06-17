@@ -1,0 +1,1 @@
+git remote set-url origin https://github.com/ivanov2026/DEMO_2026.git
